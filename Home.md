@@ -17,5 +17,7 @@ Grammar Diagrams:
 - [JSON Output Diagrams](https://ricomariani.github.io/CG-SQL-author/diagrams/json_output_railroad_diagram.html)
 
 ## Notes and Archived Resources
+  [Why an Author's Cut](CG-SQL-Author's-Cut)
+  [All the old Blogs](CG-SQL-Blog-Archive)
 
 
