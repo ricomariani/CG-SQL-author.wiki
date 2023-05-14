@@ -1,1 +1,21 @@
 Welcome to the CG-SQL-author wiki!
+
+## Getting Started
+
+Please refer to our documentation to start using CG/SQL:
+
+- [Introduction](https://github.com/ricomariani/CG-SQL-author/blob/main/docs/introduction.md)
+- [CG/SQL Language Guide](https://github.com/ricomariani/CG-SQL-author/blob/main/CQL_Guide/generated/guide.md)
+- [CG/SQL Internals](https://github.com/ricomariani/CG-SQL-author/blob/main/CQL_Guide/generated/internal.md)
+- [Getting Started with CG/SQL](https://github.com/ricomariani/CG-SQL-author/blob/main/docs/getting-started.md)
+- [Writing a Hello World Program](https://github.com/ricomariani/CG-SQL-author/blob/main/CQL_Guide/generated/guide.md#getting-started)
+- [Playground](https://github.com/ricomariani/CG-SQL-author/blob/main/docs/playground.md)
+
+Grammar Diagrams:
+
+- [Language Railroad Diagrams](https://ricomariani.github.io/CG-SQL-author/diagrams/railroad_diagram.html)
+- [JSON Output Diagrams](https://ricomariani.github.io/CG-SQL-author/diagrams/json_output_railroad_diagram.html)
+
+## Notes and Archived Resources
+
+
