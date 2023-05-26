@@ -1,4 +1,4 @@
-I've captured the original blogs from cgsql.dev for posterity in case that site goes away.  There is useful documentation as well.  Some of this should go into the main guide but for now here it is so that it isn't lost.
+I've captured the original blogs from cgsql.dev for posterity in case that site goes away.  There is useful documentation as well.  Some of this should go into the main guide but for now here it is so that it isn't lost.  The articles below are in the original post order and I've recovered the original date.  I've also fixed the internal links (all, I think) so that they stay in this repo rather than linking out to the original repo.
 
 # Welcome (2020/10/12)
 
@@ -3843,7 +3843,7 @@ being idempotent, things seemed good.  But it turns out neither of those two ass
 
 ## Mutating Schema Versions
 
-The reality of the schema we created for our platform was that there was one large uber schema that had all the possible schema you might need for a variety of features and any give product could opt in to the features it wanted, thereby getting the necessary schema.  The schema system had a good way to partition the schema using [regions](https://cgsql.dev/cql-guide/ch10#schema-regions).  The upgrader could work on a set of regions and provide the union of schema in those regions, omitting the rest.
+The reality of the schema we created for our platform was that there was one large uber schema that had all the possible schema you might need for a variety of features and any give product could opt-in to the features it wanted, thereby getting the necessary schema.  The schema system had a good way to partition the schema using [regions](../../blob/main/CQL_Guide/generated/guide.md#schema-regions).  The upgrader could work on a set of regions and provide the union of schema in those regions, omitting the rest.
 
 Super.  Here's where things get exciting.  A schema consumer could reasonably decide at some time in the future that it wants new features and so it opts into additonal regions.  That's fair enough, but the net of this is that of course new tables appear.  Some of these are likely to be in the baseline schema (v0) and some might have appear later (e.g. v5, v10, v21).  This is all fine, the CRCs for those versions change and the schema upgrader runs again. Those versions execute and add the correct schema.  Perfect.
 
@@ -3859,7 +3859,7 @@ This problem was fixed by having all tables that need deleting be unconditionall
 
 ## Unsubscription
 
-Another reason for the "immutable" version history to (cough) mutate was a desire to opt out of tables.  As described in [this section](https://cgsql.dev/cql-guide/ch10#unsubscription-and-resubscription-features)
+Another reason for the "immutable" version history to (cough) mutate was a desire to opt out of tables.  As described in [this section](../../blob/main/CQL_Guide/generated/guide.md#unsubscription-and-resubscription-features)
 we created an affordance to allow people to unsubscribe from some of the tables they had previously selected.
 This provided finer-grain control of the schema subscription and also made it possible to undo previous mistakes of over-subscription.  However, it was clear from the beginning that you might want to undo an unsubscription at some time in the future.  In keeping with schema directives that create a clear history the `@unsub` and `@resub` statements were added to the language with lots of rules for correctness.  The upgrader did the following things:
 
