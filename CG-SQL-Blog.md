@@ -15,7 +15,7 @@
 * I've cleaned up the query plan JSON output and make a grammar for it like the other JSON output
   * see [query plan output](https://ricomariani.github.io/CG-SQL-author/diagrams/query_plan_railroad_diagram.html)
 
-* I've enabled the backed tables tests in the lua output, 26f9aeb5bd0377308f997739aa52f510f7f5cc80
+* I've enabled the backed tables tests in the lua output, [26f9aeb5bd0377308f997739aa52f510f7f5cc80](https://github.com/ricomariani/CG-SQL-author/commit/26f9aeb5bd0377308f997739aa52f510f7f5cc80)
 
 
 
