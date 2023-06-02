@@ -19,6 +19,7 @@ Grammar Diagrams:
 
 
 ## Notes and Archived Resources
+- [Latest Updates Blog](CG-SQL-Blog)
 - [Why an Author's Cut](CG-SQL-Author's-Cut)
 - [All the old Blogs](CG-SQL-Blog-Archive)
 
