@@ -1,3 +1,12 @@
+## 7/8/2023 Update
+* I removed the `--rt udf` output type and replaced it with a simpler solution
+  * the `--rt query_plan` output now directly creates the necessary UDF stubs with a runtime helper `cql_create_udf_stub`
+  * I removed the various tests and test artifacts for `--rt udf` and fixed the REPL scripts to not use the UDF pass
+  * I fixed the various references to --rt udf in the comments and the docs
+  * I implemented a Lua version of `cql_create_udf_stub` in `cqlrt.lua`
+     * query plans can now be generated with Lua even if they have UDFs (this would have failed before)
+  * I added a test case for this to the `lua_demo` directory
+
 ## 6/2/2023 Update
 
 * I've been working here and there on a variety of things to get the documents working again, most importantly the internal links.  
