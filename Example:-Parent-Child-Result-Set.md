@@ -1,3 +1,4 @@
+```
 /*
  * Copyright (c) Meta Platforms, Inc. and affiliates.
  *
@@ -127,3 +128,4 @@ begin
   call print_two_selects_method();
   call print_iteration_method();
 end;
+```
