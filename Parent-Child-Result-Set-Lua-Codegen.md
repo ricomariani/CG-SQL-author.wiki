@@ -1,4 +1,4 @@
-This is is the codegen
+This is the Lua codegen for the [Parent Child Result Set](Parent-Child-Result-Set-Example) example.  The `parent_child_join ` and `parent_child_iter_fetch_results` methods really show how the magic works for these things.  The C code is analogous. 
 
 ```
 require("cqlrt")
