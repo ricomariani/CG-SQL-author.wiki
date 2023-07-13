@@ -1,7 +1,9 @@
 This is an archive of interesting examples that can be helpful.
 
 For contributors, it's helpful to create a complete example that you could drop into the `repl` directory and run with `go.sh`.
-
+* There is a [Hello World](https://github.com/ricomariani/CG-SQL-author/blob/main/CQL_Guide/generated/guide.md#getting-started) sample in the docs
+  * This goes over the bootstrap code you need as well
+  * you can see a similar thing in the `sources/repl` directory, look at `go.sql` and `go.sh`
 * [Parent Child Result Set](Parent-Child-Result-Set-Example)
   * The [Lua Codegen](Parent-Child-Result-Set-Lua-Codegen) for this is very interesting and fairly readable, this gives you a lot of insight as to how this works under the hood.  The C code is isomorphic.
   * In this example we create an overall result set (which we could return) and then iterate it
