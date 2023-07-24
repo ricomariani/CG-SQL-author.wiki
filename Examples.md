@@ -21,3 +21,5 @@ For contributors, it's helpful to create a complete example that you could drop 
   * A single row result with either a select or the `out` statement gives you a flexible record
   * You can emit this record and then access it as usual
   * Note that the record might be empty (no row is legal!)
+* [Appendex 10](https://github.com/ricomariani/CG-SQL-author/blob/main/CQL_Guide/generated/guide.md#appendix-10-cql-working-example) contains a complete working example
+  * This shows interop between C and CQL as well as assorted SQL operations and rowset access
