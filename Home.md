@@ -2,7 +2,7 @@ Welcome to the CG-SQL-author wiki!
 
 ## Getting Started
 
-Please refer to our documentation to start using CG/SQL:
+### Essential Documentation
 
 - [Introduction](https://github.com/ricomariani/CG-SQL-author/blob/main/docs/introduction.md)
 - [CG/SQL Language Guide](https://github.com/ricomariani/CG-SQL-author/blob/main/CQL_Guide/generated/guide.md)
@@ -12,16 +12,16 @@ Please refer to our documentation to start using CG/SQL:
 - [Playground](https://github.com/ricomariani/CG-SQL-author/blob/main/docs/playground.md)
 - [Examples](Examples)
 
-Grammar Diagrams:
-
+### Grammar Diagrams
 - [Language Railroad Diagrams](https://ricomariani.github.io/CG-SQL-author/diagrams/railroad_diagram.html)
 - [JSON Output Diagrams](https://ricomariani.github.io/CG-SQL-author/diagrams/json_output_railroad_diagram.html)
 - [Query Plan Output Diagram](https://ricomariani.github.io/CG-SQL-author/diagrams/query_plan_railroad_diagram.html)
 
-
-## Notes and Archived Resources
+### Notes and Archived Resources
 - [Latest Updates Blog](CG-SQL-Blog)
 - [Why an Author's Cut](CG-SQL-Author's-Cut)
 - [All the old Blogs](CG-SQL-Blog-Archive)
 
+## Licensing
 
+CG/SQL is [MIT-licensed](https://github.com/ricomariani/CG-SQL-author/blob/main/LICENSE).
