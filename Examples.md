@@ -40,4 +40,4 @@ This is an archive of interesting examples that can be helpful.
   * Note that it is not auto-updated so that we do not try to use a potentially broken CQL compiler to create its own tester
   * Many rowset access concepts are demonstrated by this bit of code
 
->For contributors, it's helpful to create a complete example that you could drop into the [`repl`]((https://github.com/ricomariani/CG-SQL-author/tree/main/sources/repl) directory and run with `go.sh`.
+>For contributors, it's helpful to create a complete example that you could drop into the [`repl`](https://github.com/ricomariani/CG-SQL-author/tree/main/sources/repl) directory and run with `go.sh`.
