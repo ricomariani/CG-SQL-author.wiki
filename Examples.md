@@ -19,7 +19,7 @@ For contributors, it's helpful to create a complete example that you could drop 
   * Note that the record might be empty (no row is legal!)
 * [Appendex 10](https://github.com/ricomariani/CG-SQL-author/blob/main/CQL_Guide/generated/guide.md#appendix-10-cql-working-example) contains a complete working example
   * This shows interop between C and CQL as well as assorted SQL operations and rowset access
-* A simple demo for Lua codegen along with various tests is in the `sources/lua_demo` directory
+* A simple demo for Lua codegen along with various tests is in the [`sources/lua_demo`](https://github.com/ricomariani/CG-SQL-author/tree/main/sources/lua_demo) directory
   * There are various samples in that directory the demo script runs them all
   * It also executes the `run_test.sql` test cases
   * Naturally, you need to install Lua and the Lua SQLite library on your system for this to work
