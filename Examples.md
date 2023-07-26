@@ -2,7 +2,7 @@ This is an archive of interesting examples that can be helpful.
 
 * There is a [Hello World](https://github.com/ricomariani/CG-SQL-author/blob/main/CQL_Guide/generated/guide.md#getting-started) sample in the docs
   * This goes over the bootstrap code you need as well
-  * You can see a similar thing in the [`sources/repl`](https://github.com/ricomariani/CG-SQL-author/tree/main/sources/repl) directory, look at `go.sql` and `go.sh`
+  * You can see a similar thing in the [`sources/repl`](https://github.com/ricomariani/CG-SQL-author/tree/main/sources/repl) directory, look at `go.sql`, `go.sh`, and `go_query_plan.sh`
 * There is a slightly more sophisticated sample application in the [`sources/demo`](https://github.com/ricomariani/CG-SQL-author/tree/main/sources/demo) directory and there is a `demo.sh` program there as well
   * Again this comes with a simple harness to run it
 * [Parent Child Result Set](Parent-Child-Result-Set-Example)
