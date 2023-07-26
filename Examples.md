@@ -21,7 +21,7 @@ For contributors, it's helpful to create a complete example that you could drop 
   * This shows interop between C and CQL as well as assorted SQL operations and rowset access
 * A simple demo for Lua codegen along with various tests is in the [`sources/lua_demo`](https://github.com/ricomariani/CG-SQL-author/tree/main/sources/lua_demo) directory
   * There are various samples in that directory the demo script runs them all
-  * It also executes the `run_test.sql` test cases
+  * It also executes the [`run_test.sql`](https://github.com/ricomariani/CG-SQL-author/tree/main/sources/test/run_test.sql) test cases
   * Naturally, you need to install Lua and the Lua SQLite library on your system for this to work
   * `demo.sh` will run it
 * A simple demo for Java codegen and JNI bindings to result sets can be found in the [`sources/java_demo`](https://github.com/ricomariani/CG-SQL-author/tree/main/sources/java_demo) directory
