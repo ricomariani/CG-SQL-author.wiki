@@ -1,6 +1,5 @@
 This is an archive of interesting examples that can be helpful.
 
-For contributors, it's helpful to create a complete example that you could drop into the `repl` directory and run with `go.sh`.
 * There is a [Hello World](https://github.com/ricomariani/CG-SQL-author/blob/main/CQL_Guide/generated/guide.md#getting-started) sample in the docs
   * This goes over the bootstrap code you need as well
   * You can see a similar thing in the [`sources/repl`](https://github.com/ricomariani/CG-SQL-author/tree/main/sources/repl) directory, look at `go.sql` and `go.sh`
@@ -39,3 +38,5 @@ For contributors, it's helpful to create a complete example that you could drop 
   * It includes a main and database helpers in `dbhelp.sql`
   * Note that it is not auto-updated so that we do not try to use a potentially broken CQL compiler to create its own tester
   * Many rowset access concepts are demonstrated by this bit of code
+
+>For contributors, it's helpful to create a complete example that you could drop into the `repl` directory and run with `go.sh`.
