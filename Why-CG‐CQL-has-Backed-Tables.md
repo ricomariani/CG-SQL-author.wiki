@@ -27,9 +27,69 @@ Having seen this construction, the first question you might ask is "Why is this 
 
 The interesting facts that lead us to do this work are these:
 
-* every table you add to a Sqlite database contributes marginally to time it takes to open that database
+* every table you add to a SQLite database contributes marginally to time it takes to open that database
 * many databases, including the ones at Meta, have tables in them that are very simple
 * in many cases, these tables have very few rows, classic examples of tables that use used to hold preferences
 * in the motivating cases the total amount of data in the tables was actually less than the size of the schema (!)
 * the deployment and upgrade systems have to deal with all these tables, we had over 100 such tables
 
+## How Do Backed Tables Help
+
+The storage for a backed table is actually in the backing table, there is a key blob and a value blob and all the backed tables use that physical schema for the storage, no matter how many there are. More than one backing table can be created if this is helpful, each backed table can specify where its underlying storage goes.
+
+* all the columns that are part of the primary key will end up in the key blob
+* all the other columns end up in the value blob
+* the blobs include a "record type" field that uniquely identifies the backing table and its identity
+  * this record type is created by hashing all of the non-null column names and types (which of course includes the primary key columns)
+
+As a first matter when CQL sees a statement like `select * from backed` it becomes `select [the stored columns] from backed where [the record type is correct]`
+
+More specifically:
+
+```
+WITH
+backed (rowid, pk, flag, id, name, age) AS (
+  SELECT rowid, 
+    bgetkey(T.k, 0), 
+    bgetval(T.v, 1055660242183705531L), 
+    bgetval(T.v, -9155171551243524439L), 
+    bgetval(T.v, -6946718245010482247L), 
+    bgetval(T.v, -3683705396192132539L)
+  FROM backing AS T
+  WHERE bgetkey_type(T.k) = -5417664364642960231L)
+SELECT rowid, pk, flag, id, name, age
+  FROM backed;
+```
+
+## How This Works for Reading
+
+There are UDFs `bgetkey` and `bgetval` that extract values from the key and value blobs respectively.  This is more expensive obviously than direct access of the columns but remember that this feature is designed to minimize schema and load time.  Access time is assumed to be low because the row count is very low.  The exact functions used can be set with statements like `@BLOB_GET_KEY`, `@BLOB_GET_VAL` and so forth, the defaults functions are shown above.
+
+`bgetkey` by default accesses key columns by column offset; Offsets work because the primary key has no optional columns.
+`bgetval` by default accesses value columns by a field identifier.  The identifier is formed from the name and type of the field.  Such fields might not be present, especially if new nullable columns are added to the backed table.
+
+CQL creates a suitable CTE for each backed table that is mentioned in a query.  This is very much like a SQL View that is created on the spot to extract the columns.
+
+## How This Works for Writing
+
+A similar sort of transformation happens when inserting or updating values:
+
+```
+WITH
+_vals (pk, flag, id, name, age) AS (VALUES(1, 1, 100, 'a name', 35.5))
+INSERT INTO backing(k, v) 
+   SELECT
+     bcreatekey(-5417664364642960231L, V.pk, 1), 
+     bcreateval(-5417664364642960231L, 
+          1055660242183705531L, V.flag, 0, 
+          -9155171551243524439L, V.id, 2, 
+          -6946718245010482247L, V.name, 4, 
+          -3683705396192132539L, V.age, 3)
+   FROM _vals AS V;
+```
+
+Now the helper function `bcreatekey` and `bcreateval` act to create the appropriate blobs.  Each includes the record type (-5417664364642960231L).  For keys the arguments describe the value to put in the blob and its exact type (they are defined by `CQL_BLOB_TYPE_XXX`).
+
+In the case of `bcreateval` the creation function also requires an identifier for each field.  And of course, these are the same values we saw earlier in the reading code.  The type values 0, 2, 4, 3 correponds to boolean, int64, string, and float.
+
+This sort of swizzling happens for select, insert, update, delete statements.
