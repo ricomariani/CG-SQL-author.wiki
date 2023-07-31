@@ -93,3 +93,7 @@ Now the helper function `bcreatekey` and `bcreateval` act to create the appropri
 In the case of `bcreateval` the creation function also requires an identifier for each field.  And of course, these are the same values we saw earlier in the reading code.  The type values 0, 2, 4, 3 correponds to boolean, int64, string, and float.
 
 This sort of swizzling happens for select, insert, update, delete statements.
+
+## Is it Effective?
+
+Many systems include some kind of affordance for generic schema to avoid table explosion.  Anywhere that the table type is going to give enough selectivity for joins and searches this will work out very well indeed.  If you also add indices on computed columns to the backed table, you can get very good results in a lot more cases.  If you were going to reach for something like a conceptual schema, then backed tables can be an excellent solution.
