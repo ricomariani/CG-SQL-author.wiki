@@ -1,3 +1,7 @@
+## 8/8/2023 Update
+* I have a standard implementation of the backing table helper methods in the normal runtime
+ * I still have to do some work to the the lua version up to speed
+
 ## 7/8/2023 Update
 * I removed the `--rt udf` output type and replaced it with a simpler solution
   * the `--rt query_plan` output now directly creates the necessary UDF stubs with a runtime helper `cql_create_udf_stub`
