@@ -68,7 +68,7 @@ There are UDFs `bgetkey` and `bgetval` that extract values from the key and valu
 `bgetkey` by default accesses key columns by column offset; Offsets work because the primary key has no optional columns.
 `bgetval` by default accesses value columns by a field identifier.  The identifier is formed from the name and type of the field.  Such fields might not be present, especially if new nullable columns are added to the backed table.
 
-CQL creates a suitable CTE for each backed table that is mentioned in a query.  This is very much like a SQL View that is created on the spot to extract the columns.
+CQL creates a suitable CTE for each backed table that is mentioned in a query.  This is very much like a SQL View that is created on the spot to extract the columns.  Having made the necessary CTE, the original query pretty much works as it was originally written.
 
 ## How This Works for Writing
 
