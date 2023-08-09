@@ -1,6 +1,12 @@
 ## 8/8/2023 Update
 * I have a standard implementation of the backing table helper methods in the normal runtime
- * I still have to do some work to the the lua version up to speed
+ * There are equivalent versions in Lua but the storage format is not the same as the native version, it is enough to make the tests all pass though
+* The bcreateval and bupdateval versions support null values, to save space they represent null by the absence of a value for a given field id
+ * a field can be removed by setting its value to null
+ * there are many sanity checks on arguments
+* None of the functions have been written to handle corrupt blobs in the database
+ * the code could be hardened to assume that the blob is "hostile"
+* The representation of the value blobs is very straightforward, it assumes a smallish number of columns and so it favors density and a linear search over more complex data structures
 
 ## 7/8/2023 Update
 * I removed the `--rt udf` output type and replaced it with a simpler solution
