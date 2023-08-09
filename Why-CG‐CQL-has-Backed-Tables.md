@@ -98,7 +98,34 @@ This sort of swizzling happens for select, insert, update, delete statements.
 
 ## More Examples
 
-Let's look at a simple `update` statement like this one:
+The `delete` statement is readily converted from backed tables to backing tables.  Consider:
+
+```
+delete from backed where name = 'foo';
+```
+
+The simple `delete` above can be mapped very directly like so:
+
+```
+WITH
+backed (rowid, pk, flag, id, name, age) AS (
+ SELECT rowid, 
+        bgetkey(T.k, 0), 
+        bgetval(T.v, 1055660242183705531L), 
+        bgetval(T.v, -9155171551243524439L), 
+        bgetval(T.v, -6946718245010482247L), 
+        bgetval(T.v, -3683705396192132539L)
+  FROM backing AS T
+  WHERE bgetkey_type(T.k) = -5417664364642960231L)
+DELETE FROM backing WHERE rowid IN (SELECT rowid FROM backed WHERE name = 'foo');
+```
+
+The essential parts of the mapping are:
+* the `backed` CTE is created just like in the select case, it is needed to resolve the `where` clause
+* the `WHERE` clause of the delete becomes the `where` clause of an `IN SELECT` expression, which selects the `rowid` values to delete
+* the `delete` is changed so that it deletes based on the `rowid` of the predicated rows
+
+Finally, let's look at a simple `UPDATE` statement like this one:
 
 ```
 update backed set name = 'foo', age = 55 where pk = 7;
