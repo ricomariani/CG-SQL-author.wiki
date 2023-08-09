@@ -96,6 +96,37 @@ The general strategy for insert statements is to use the original form of the in
 
 This sort of swizzling happens for select, insert, update, delete statements.
 
+## More Examples
+
+Let's look at a simple `update` statement like this one:
+
+```
+update backed set name = 'foo', age = 55 where pk = 7;
+```
+
+The transformed SQL is using a combination of the techniques we've already seen to do the job:
+
+```
+WITH
+backed (rowid, pk, flag, id, name, age) AS (
+  SELECT rowid, 
+     bgetkey(T.k, 0), 
+     bgetval(T.v, 1055660242183705531L), 
+     bgetval(T.v, -9155171551243524439L), 
+     bgetval(T.v, -6946718245010482247L), 
+     bgetval(T.v, -3683705396192132539L)
+  FROM backing AS T
+  WHERE bgetkey_type(T.k) = -5417664364642960231L)
+UPDATE backing
+SET v = bupdateval(v, -6946718245010482247L, 'foo', 4, -3683705396192132539L, 55, 3)
+  WHERE rowid IN (SELECT rowid FROM backed WHERE pk = 7);
+```
+
+* the CTE for the `backed` table is emitted, we need this so that we can create the correct `where` clause for the update statement
+* the `rowid` from the matching rows is selected out and this is used in an `IN` expression to select the rows to update
+* the updated row values are used also with `bupdateval` to make a new value blob
+* the updated values can include references to the existing values, for instance if the update had been `age = age + 1` then instead of `55` we would see `bgetval(v, -3683705396192132539) + 1` (the `age` field plus 1).
+
 ## Is it Effective?
 
 Many systems include some kind of affordance for generic schema to avoid table explosion.  Anywhere that the table type is going to give enough selectivity for joins and searches this will work out very well indeed.  If you also add indices on computed columns to the backed table, you can get very good results in a lot more cases.  If you were going to reach for something like a conceptual schema, then backed tables can be an excellent solution.
