@@ -90,7 +90,9 @@ INSERT INTO backing(k, v)
 
 Now the helper function `bcreatekey` and `bcreateval` act to create the appropriate blobs.  Each includes the record type (-5417664364642960231L).  For keys the arguments describe the value to put in the blob and its exact type (they are defined by `CQL_BLOB_TYPE_XXX`).
 
-In the case of `bcreateval` the creation function also requires an identifier for each field.  And of course, these are the same values we saw earlier in the reading code.  The type values 0, 2, 4, 3 correponds to boolean, int64, string, and float.
+In the case of `bcreateval` the creation function also requires an identifier for each field.  And of course, these are the same values we saw earlier in the reading code.  The type values 0, 2, 4, 3 corresponds to boolean, int64, string, and float.
+
+The general strategy for insert statements is to use the original form of the insert to create a CTE `_vals`.  Wherever the data to be inserted originally came from, it becomes the source of data for `_vals`.  Then a standard template is used to take that data and insert it into the backing table by constructing key and value blobs.  Default values for columns can appear in the result if they are present in the backed schema and not in the insert values, just like normal default values.
 
 This sort of swizzling happens for select, insert, update, delete statements.
 
