@@ -63,7 +63,7 @@ SELECT rowid, pk, flag, id, name, age
 
 ## How This Works for Reading
 
-There are UDFs `bgetkey` and `bgetval` that extract values from the key and value blobs respectively.  This is more expensive obviously than direct access of the columns but remember that this feature is designed to minimize schema and load time.  Access time is assumed to be low because the row count is very low.  The exact functions used can be set with statements like `@BLOB_GET_KEY`, `@BLOB_GET_VAL` and so forth, the defaults functions are shown above.
+There are UDFs `bgetkey` and `bgetval` that extract values from the key and value blobs respectively.  This is more expensive obviously than direct access of the columns but remember that this feature is designed to minimize schema initialization time and therefore process start time for cases where the data volume is low but schema is potentially very rich.  Access time is assumed to be low because the row count is very low.  The exact functions used can be configured with statements like `@BLOB_GET_KEY`, `@BLOB_GET_VAL` and so forth, the defaults functions are shown above.
 
 `bgetkey` by default accesses key columns by column offset; Offsets work because the primary key has no optional columns.
 `bgetval` by default accesses value columns by a field identifier.  The identifier is formed from the name and type of the field.  Such fields might not be present, especially if new nullable columns are added to the backed table.
