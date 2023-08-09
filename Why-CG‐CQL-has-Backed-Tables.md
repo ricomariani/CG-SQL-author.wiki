@@ -42,7 +42,7 @@ The storage for a backed table is actually in the backing table, there is a key 
 * the blobs include a "record type" field that uniquely identifies the backing table and its identity
   * this record type is created by hashing all of the non-null column names and types (which of course includes the primary key columns)
 
-As a first matter when CQL sees a statement like `select * from backed` it becomes `select [the stored columns] from backed where [the record type is correct]`
+As a first matter when CQL sees a statement like `select * from backed` it becomes `select [the stored columns] from backing where [the record type is correct]`
 
 More specifically:
 
