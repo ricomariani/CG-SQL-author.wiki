@@ -154,6 +154,16 @@ SET v = bupdateval(v, -6946718245010482247L, 'foo', 4, -3683705396192132539L, 55
 * the updated row values are used also with `bupdateval` to make a new value blob
 * the updated values can include references to the existing values, for instance if the update had been `age = age + 1` then instead of `55` we would see `bgetval(v, -3683705396192132539) + 1` (the `age` field plus 1).
 
+## Why are there separate functions for Keys and Values?
+
+The key blob only contains only not-null fields, and it must contain all of them.  This means the only way its size can change is if the variable length fields change and this allows for significant optimization of the storage space and the field access -- you can reasonably use access-by-index.  If the primary key fields were to change at all then the record type would change rendering any old records obsolete (the record type is `-5417664364642960231L` in the sample).  In contrast the value blob can hold fields that are null (it actually represents this by not storing them at all) and new nullable fields can be added to the schema without breaking existing values.  The price for this flexibility is that you always have to search for fields to see if they are present.  Not-null fields of course must always be present but since the value _might_ be missing fields all the fields have a field id associated with them, like `1055660242183705531L` for `flag` field.
+
+So, in short, the value format allows for fields to be absent, and it allows for new nullable fields to be added without affecting the record type or otherwise requiring any change to stored values. Adding a new not-null field changes the record type again making any stored data moot.  Such changes effectively create a new logical table in the backing storage.  Note that you could orphan a lot of rows this way...  But a simple cleanup for the old hash value will do the job.  And indeed an upgrade script to store new default values and update the record types would also work.  Probably the easiest way to do such a migration is to make a new backed table, copy over the old data then delete all the rows in the old backed table.
+
+## What happens to backed tables during schema upgrade?
+
+Nothing.  These tables have no physical manifestation, only the backing table actually exists and its columns never changes.  However, it is possible to add new indices to the backing table, and, using computed columns, excellent performance can be attained.
+
 ## Is it Effective?
 
 Many systems include some kind of affordance for generic schema to avoid table explosion.  Anywhere that the table type is going to give enough selectivity for joins and searches this will work out very well indeed.  If you also add indices on computed columns to the backed table, you can get very good results in a lot more cases.  If you were going to reach for something like a conceptual schema, then backed tables can be an excellent solution.
