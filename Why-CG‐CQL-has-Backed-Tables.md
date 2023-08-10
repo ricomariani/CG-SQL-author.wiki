@@ -179,7 +179,7 @@ If we add this:
 create index backing_index on backing(bgetkey_type(k));
 ```
 
-The we get this plan:
+Then we get this plan:
 
 ```
 QUERY PLAN
