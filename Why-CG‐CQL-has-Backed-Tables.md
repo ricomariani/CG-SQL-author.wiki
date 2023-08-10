@@ -61,7 +61,7 @@ SELECT rowid, pk, flag, id, name, age
   FROM backed;
 ```
 
-## How This Works for Reading
+## How this works for read operations
 
 There are UDFs `bgetkey` and `bgetval` that extract values from the key and value blobs respectively.  This is more expensive obviously than direct access of the columns but remember that this feature is designed to minimize schema initialization time and therefore process start time for cases where the data volume is low but schema is potentially very rich.  Access time is assumed to be low because the row count is very low.  The exact functions used can be configured with statements like `@BLOB_GET_KEY`, `@BLOB_GET_VAL` and so forth, the defaults functions are shown above.
 
@@ -70,7 +70,7 @@ There are UDFs `bgetkey` and `bgetval` that extract values from the key and valu
 
 CQL creates a suitable CTE for each backed table that is mentioned in a query.  This is very much like a SQL View that is created on the spot to extract the columns.  Having made the necessary CTE, the original query pretty much works as it was originally written.
 
-## How This Works for Writing
+## How this works for write operations
 
 A similar sort of transformation happens when inserting or updating values:
 
@@ -96,7 +96,7 @@ The general strategy for insert statements is to use the original form of the in
 
 This sort of swizzling happens for select, insert, update, delete statements.
 
-## More Examples
+## More examples
 
 The `delete` statement is readily converted from backed tables to backing tables.  Consider:
 
@@ -164,6 +164,6 @@ So, in short, the value format allows for fields to be absent, and it allows for
 
 Nothing.  These tables have no physical manifestation, only the backing table actually exists and its columns never changes.  However, it is possible to add new indices to the backing table, and, using computed columns, excellent performance can be attained.
 
-## Is it Effective?
+## Is it effective?
 
 Many systems include some kind of affordance for generic schema to avoid table explosion.  Anywhere that the table type is going to give enough selectivity for joins and searches this will work out very well indeed.  If you also add indices on computed columns to the backed table, you can get very good results in a lot more cases.  If you were going to reach for something like a conceptual schema, then backed tables can be an excellent solution.
