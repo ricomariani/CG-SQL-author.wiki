@@ -185,7 +185,7 @@ Then we get this plan:
 QUERY PLAN
 |..SEARCH TABLE backing AS T USING INDEX backing_index (<expr>=?)
 ```
-Which will be quite good as it selects only the rows of the correct type and if this is a small volume (as expected) the plan will be quite good.
+Which will be quite good as it selects only the rows of the correct type and if this is a small volume (as expected) the plan will be quite good because basically every kind of query will include a `where` clause something like `WHERE bgetkey_type(T.k) = -5417664364642960231L`
 
 The following declarations will be needed to use the standard blob functions:
 
