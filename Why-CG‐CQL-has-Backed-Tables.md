@@ -164,6 +164,44 @@ So, in short, the value format allows for fields to be absent, and it allows for
 
 Nothing.  These tables have no physical manifestation, only the backing table actually exists and its columns never changes.  However, it is possible to add new indices to the backing table, and, using computed columns, excellent performance can be attained.
 
+## How helpful is a field type index?
+
+With the example above, the query `select * from backing` gives this plan:
+
+```
+QUERY PLAN
+|..SCAN TABLE backing AS T
+```
+
+If we add this:
+
+```
+create index backing_index on backing(bgetkey_type(k));
+```
+
+The we get this plan:
+
+```
+QUERY PLAN
+|..SEARCH TABLE backing AS T USING INDEX backing_index (<expr>=?)
+```
+Which will be quite good as it selects only the rows of the correct type and if this is a small volume (as expected) the plan will be quite good.
+
+The following declarations will be needed to use the standard blob functions:
+
+```
+[[deterministic]] declare select function bgetkey_type(b blob) long;
+[[deterministic]] declare select function bgetval_type(b blob) long;
+[[deterministic]] declare select function bgetkey(b blob, iarg integer) long;
+[[deterministic]] declare select function bgetval(b blob, iarg long) long;
+[[deterministic]] declare select function bcreateval no check blob;
+[[deterministic]] declare select function bcreatekey no check blob;
+[[deterministic]] declare select function bupdateval no check blob;
+[[deterministic]] declare select function bupdatekey no check blob;
+```
+
+Additionally, these UDFs must to be registered to use them; there is sample code for that in `sources/result_set_extension.c`
+
 ## Is it effective?
 
 Many systems include some kind of affordance for generic schema to avoid table explosion.  Anywhere that the table type is going to give enough selectivity for joins and searches this will work out very well indeed.  If you also add indices on computed columns to the backed table, you can get very good results in a lot more cases.  If you were going to reach for something like a conceptual schema, then backed tables can be an excellent solution.
