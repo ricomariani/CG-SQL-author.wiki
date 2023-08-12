@@ -88,7 +88,7 @@ INSERT INTO backing(k, v)
    FROM _vals AS V;
 ```
 
-Now the helper function `bcreatekey` and `bcreateval` act to create the appropriate blobs.  Each includes the record type (-5417664364642960231L).  For keys the arguments describe the value to put in the blob and its exact type (they are defined by `CQL_BLOB_TYPE_XXX`).
+Now the helper function `bcreatekey` and `bcreateval` act to create the appropriate blobs.  Each includes the record type `-5417664364642960231L`.  For keys the arguments describe the value to put in the blob and its exact type (they are defined by `CQL_BLOB_TYPE_XXX`).
 
 In the case of `bcreateval` the creation function also requires an identifier for each field.  And of course, these are the same values we saw earlier in the reading code.  The type values 0, 2, 4, 3 corresponds to boolean, int64, string, and float.
 
