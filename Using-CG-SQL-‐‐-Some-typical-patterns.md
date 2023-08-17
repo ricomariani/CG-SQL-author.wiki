@@ -30,7 +30,7 @@ But, for instance, if you wanted to use some builder patterns to set up work you
 
 In any case you'll want to make a decision about the currency you use to talk to your procedures and you might want to invest in some helpers for building that currency.  You could even automate the creation of the appropriate type-safe wrappers using the [JSON output](https://github.com/ricomariani/CG-SQL-author/blob/main/CQL_Guide/generated/guide.md#chapter-13-json-output). 
 
-## Writing With CQL
+## Making a Writing Interface With CQL
 
 The patterns you use with CQL are not so different than what you might use with say MySQL or SQL Server.  Procedures generally correspond to elementary business operations.  Things like "add this customer", "add this order item" and so forth.  If you invest in some collection types (see above) you can use those in procedures that insert say a bunch of "order items" but this may not be necessary at all.  Accumulating work in the database is a very reasonable option because everything is local.  For instance, in Messenger, when you send a message it is immediately queued to be sent so it's not lost.  There is an API to queue a message which stores the pending message in a task table, in fact there are several for different types of messages.  There are other APIs to read enqueued messages and move them through the process of being sent and acknowledged.  CQL is very good at reading its own data and then further mutating it so the pattern of:
 * persist some work and then
@@ -41,7 +41,7 @@ is very reasonable and easily done.  CQL is very good at calling native helpers 
 
 If you are going to do any non-trivial writing, I highly recommended that you use the [`PROC SAVEPOINT`](https://github.com/ricomariani/CG-SQL-author/blob/main/CQL_Guide/generated/guide.md#the-procedure-savepoint-statement) BEGIN`/`END` pattern.  This pattern creates a scope that is automatically rolled back in case of error and nests well.  You don't have to remember to roll back yourself and it will enforce that you use `ROLLBACK RETURN` or `COMMIT RETURN` if you try to do an early out.  All of this will save you bugs.  The creation of this pattern was not an accident.
 
-## Reading With CQL
+## Making a Reading Interface With CQL
 
 Probably you're creating a data access layer that is going to be used by something else that is going to be doing some display logic.  Maybe it's viewing customer data or order data or something like that.  It's normal for the view layer to consume result sets and that's why there is a type safe wrapper for each result set type ready to use as part of the code generation.  Normally there is a procedure `foo` that selects some data and then `foo_fetch_results` which enumerates the results and materializes a result set.  The `foo_fetch_results` procedure is what your view layer will consume.
 
@@ -53,7 +53,7 @@ To make all this kind of reading possible you just need simple stored procedures
 
 ## Providing More Read Flexibility
 
-Of course it is possible to write a new stored procedure for each result set that might need but that is going to get old fast.  Invariably there are related result sets that for view contexts that show similar data, or a subset of the data, or some other combination.  And perhaps you have a desire to try out some new way to fetch the data that is more economical, or to optionally include some pieces of data.  This could all be done with procedures and maybe IF conditions and so forth but again this would get very old and the amount of SQL you would have to maintain would start to explode.
+While it is _possible_ to write a new stored procedure for each result set that you might need, that is going to get old fast.  Invariably there are related result sets for view contexts that show similar data, or projections, reorderings, filterings, or some other such combinations.  And perhaps you have a desire to try out some new way to fetch the data that is more economical, maybe even optionally include some pieces of data in an experimental version.  This could all be done with procedures and IF conditions and so forth but again this would get very old and the amount of SQL you would have to maintain would start to explode.
 
 This is where [Shared Fragments](https://github.com/ricomariani/CG-SQL-author/blob/main/CQL_Guide/generated/guide.md#chapter-14-cql-shared-fragments) come into the picture.  Shared Fragments provide a way for a data layer developer to create reusable pieces of logic that have parameters and also have template-like substitution.  So, for instance, you can create a utility fragment that reads data from any of several views of similar shape and selects all the rows that have some value greater than x.  
 
