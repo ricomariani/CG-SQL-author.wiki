@@ -129,3 +129,4 @@ Similarly a conditional fragment could be used to either do a join to get some c
   * you can do this lazily
   * you can prototype new features by simply creating fake result sets and building UI then when you like it wire the data sources "for real"
 * use shared fragments to consolidate shared SQL across many procedures
+* use shared fragments to acquire data, filter data, conditionally filter data, conditionally acquire data, even sort or conditionally sort data.
