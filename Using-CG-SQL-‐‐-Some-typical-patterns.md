@@ -46,5 +46,58 @@ The design theory goes something like this.  Your view layer only consumes resul
 
 They view layer might want to wait a bit because maybe a flurry of changes is coming in.  Or it might want to be super eager because its critical to show each change.  That sort of thing is entirely up to you and your needs.
 
+To make all this kind of reading possible you just need simple stored procedures that consist pretty much of a single select statement that creates the rowset you need.  But in general, with a combination of select statements, cursors and `OUT UNION` (See [Chapter 5](https://github.com/ricomariani/CG-SQL-author/blob/main/CQL_Guide/generated/guide.md#chapter-5-types-of-cursors-shapes-out-and-out-union-and-fetch) any data shape can be created from any set of sources.
 
+## Providing More Read Flexibility
 
+Of course it is possible to write a new stored procedure for each result set that might need but that is going to get old fast.  Invariably there are related result sets that for view contexts that show similar data, or a subset of the data, or some other combination.  And perhaps you have a desire to try out some new way to fetch the data that is more economical, or to optionally include some pieces of data.  This could all be done with procedures and maybe IF conditions and so forth but again this would get very old and the amount of SQL you would have to maintain would start to explode.
+
+This is where [Shared Fragments](https://github.com/ricomariani/CG-SQL-author/blob/main/CQL_Guide/generated/guide.md#chapter-14-cql-shared-fragments) come into the picture.  Shared Fragments provide a way for a data layer developer to create reusable pieces of logic that have parameters and also have template-like substitution.  So, for instance, you can create a utility fragment that reads data from any of several views of similar shape and selects all the rows that have some value greater than x.  
+
+```
+DECLARE INTERFACE view_shape (x INTEGER, t TEXT);
+
+[[shared_fragment]]
+CREATE PROC get_stuff (_x INTEGER)
+BEGIN
+  WITH
+  source (x, t) LIKE view_shape
+  SELECT *
+    FROM source AS S
+    WHERE S.x > _x;
+END;
+```
+
+As shown in Chapter 14, the `get_stuff` fragment can be used in the context of any sql statement (usually select statements) to incorporate this logic.  It becomes a CTE where you specify the value of x and also the table that is supposed to play the role of `source` which must match the shape `view_shape`.
+
+```
+-- this is silly but you get the idea
+CREATE VIEW my_view AS SELECT 1 AS x, 'foo' AS t;
+
+WITH
+get_stuff (x, t) AS (CALL get_stuff(5) USING my_view AS source)
+SELECT * FROM get_stuff;
+```
+
+The point of all of this is that you can make useful fragments which you can then assemble to create the actual results you need.  Fragments can include conditions on their parameters so that you can run one of several pieces of SQL to do the job.  This means that for instance you can have a parameter that if true adds another join to get some useful data and if false simply returns nulls where that data would be.  Hence you can conditionally include new data while keeping the overall shape and type of the result.  The net of this is a very flexible reading system that works well in the presence of experiments and still performs well.  The text of shared fragments is, as the name indicates, shared, so that there is typically only one copy of the text (up to name substitution).
+
+Shared fragments in their most basic form give you composable parameterized views with no schema cost and shared text.
+
+So, the developers working on your data layer might choose to create mainly shared fragments and maybe a few sample procedures for the view layer knowing that view developers can trivially compose the shared fragments to create whatever view shapes they need.  Big or small.  This leaves a lot of decisions about what to fetch in the hands of the people who most need to make that choice.  And, since shared fragment substitution is done at compile time (except for conditionals) there still only one SQLite query for the entire statement.  The cost of shared fragments is similar to the cost you would pay by using the CTEs.  The other costs (some string concatention) very small compared to the statement binding and execution.
+
+## Testing
+
+There is more written here in the documentation, see [Chapter 12](https://github.com/ricomariani/CG-SQL-author/blob/main/CQL_Guide/generated/guide.md#chapter-12-testability-features).  The main thing you have to know is that the best way to test CQL is with more CQL.  CQL can easily create dummy data, and it can call your procedures in whatever way you need to call them.  It can read results and result sets and verify them.  And CQL can also mock result sets so that your view layer can get mock data instead of real data if desired. See [Chapter 5](https://github.com/ricomariani/CG-SQL-author/blob/main/CQL_Guide/generated/guide.md#chapter-5-types-of-cursors-shapes-out-and-out-union-and-fetch) especially the `OUT UNION` form for totally fake data.
+
+## Summary
+
+* create collections if you need them
+* make your write operations similar to your elementary operations
+  * possibly stage pending work
+  * process your data further with more CQL to do any async work you might need to do
+  * additional scrubbing could happen here, maybe with server-side validation or whatever you need
+* set up your view system so that it can run on a group of result sets
+  * update result sets as needed by change notifications
+  * you can do this lazily
+  * you can prototype new features by simply creating fake result sets and building UI then when you like it wire the data sources "for real"
+* use shared fragments to consolidate shared SQL across many procedures
