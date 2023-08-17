@@ -97,6 +97,24 @@ Having said that, it is possible to do good quality queries with a lot of flexib
 
 Also, it's important to filter carefully where a large amount of data might be involved.  For instance when considering the columns that are going to be constrained by indices for selectivity, if some are optional, you'll want to do with conditionals so that they are either constrained or not in any given query.  But in many cases there are columns that provide very little selectivity; in case you could do something much simpler like `WHERE (foo_required IS NULL or foo_required == T1.foo)` -- which won't use an index even if there one but is often just fine because either there is no such index anyway or else `foo` is not the most selective thing anyway so its index won't be used.
 
+### Example: Conditional Filter
+
+```sql
+[[shared_fragment]]
+CREATE PROC optional_constrain_x (_x INTEGER)
+BEGIN
+  IF _x IS NOT NULL THEN
+    WITH
+    source (x, t) LIKE my_view
+    SELECT * FROM source AS S WHERE S.x = _x;
+  ELSE
+    WITH
+    source (x, t) LIKE my_view
+    SELECT * FROM source;
+  END IF;
+END;
+```
+
 ## Summary
 
 * create collections if you need them
