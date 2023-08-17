@@ -1,0 +1,32 @@
+
+## Background and Context
+
+The documentation is full of useful information about the language but doesn't really speak to how CG/SQL should be used in the context of a larger system.  A typical use-case is to provide some kind of data-access layer to an underlying database with some kind of flexible API.  It turns out that the CQL language is quite good for this because that's pretty much what it was designed for.  Its crucible was Meta's Messenger application and in particular the data access layer for messaging.  It ended up being used in virtually every Meta application directly or indirectly to drive messaging and so its features are largely about creating data access platforms like this.
+
+The particulars of how your system will work will depend on a number of factors.  Like for instance, do you want to do synchronous database queries on your UI thread?  Messenger decidedly did not, and so database access was done with async wrappers around CQL procedures.  The docs have no examples of this, largely because making such examples really is beyond the scope of the language itself and depends entirely on what kind of thread model you want.  But it's no accident that CG/SQL as a very simple ABI.  The entire point of this is to make it so that you can call a CQL procedure from pretty much any context with simple arguments.  You don't need to know complex binary layouts.  If there are any "object" types they are pretty much *your* object types and they are opaque to CQL so they mean whatever you want them to mean.  Meta introduced dictionary and list types for instance, you can too.  There are helpers for this if you want them but when such things become pervasive, they materially affect the ABI.  So I wouldn't go crazy with lots of types.
+
+The most flexible type in CG/SQL is the result set and each result set that is created comes with a complete strongly typed API for accessing it. Indeed, pretty much everything in CQL is strongly typed.  It is not a dynamic language, even though the underlying SQLite runtime can be somewhat dynamic (e.g., statements are not really strongly typed and could be composed from strings to create whatever).  Passing around string fragments to create dynamic queries is anathema to how the CQL language works, so you'll find yourself swimming against a very strong current if you try to use dynamic parameters like that.
+
+## Creating Collections If You Want Them
+
+There is no law that says you can't bundle a bunch of things into an array and have a procedure that inserts an array of them.  There is no standard array object mind you, but it's trivial to make one if that is what you need.  There are examples in the runtime itself such as `cql_string_list_create` and `cql_string_list_add_string` and so forth which are used internally by the runtime for an example. Such helpers can be called directly from CQL with declarations like this:
+
+```sql
+DECLARE cql_string_list TYPE OBJECT<cql_string_list>;
+DECLARE FUNCTION cql_string_list_create() CREATE cql_string_list;
+DECLARE FUNCTION cql_string_list_get_string(list cql_string_list, index_ INTEGER NOT NULL) TEXT;
+DECLARE FUNCTION cql_string_list_get_count(list cql_string_list) INTEGER NOT NULL;
+DECLARE PROCEDURE cql_string_list_add_string(list cql_string_list, string TEXT NOT NULL);
+```
+
+You could similarly create lists of whatever you like.  You could even use blob storage to turn any records into a blob and then store arrays of blobs to accumulate work.  
+
+I can't say this is always the best way to go. Remember that we're talking about SQLite as the backing store and so there is no network round trip associated a database operation.  This means it can be economical to have a stored procedure that just inserts a single order item rather than trying to do some complex batching thing like you might do in a different ecosystem.  As a result simpler procedures are often good enough, even "better".
+
+But, for instance, if you wanted to use some builder patterns to set up work you could trivially create `cql_object_list_create` just like the string version above using the same helpers and then use it to hold arrays of blobs made by converting values to cursors and cursors to blobs which would be very flexible and not very verbose.  See Chapter 16 on [Blob Storage](https://github.com/ricomariani/CG-SQL-author/blob/main/CQL_Guide/generated/guide.md#chapter-16-advanced-blob-features).
+
+In any case you'll want to make a decision about the currency you use to talk to your procedures and you might want to invest in some helpers for building that currency.  You could even automate the creation of the appropriate type-safe wrappers using the [JSON output](https://github.com/ricomariani/CG-SQL-author/blob/main/CQL_Guide/generated/guide.md#chapter-13-json-output). 
+
+## Writing With CQL
+
+The patterns you use with CQL are not so different than what you might use with say MySQL or SQL Server.  Procedures generally correspond to elementary business operations.  Things like "add this customer", "add this order item" and so forth.  
