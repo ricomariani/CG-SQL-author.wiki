@@ -91,7 +91,11 @@ There is more written here in the documentation, see [Chapter 12](https://github
 
 ## Dynamic SQL, Filters, Extra Columns
 
-As I mentioned above, CG/SQL is about compiled stored procedures with strong types.  It isn't about dynamically assembling SQL from predicates or query fragments provided in a UI.  It's terrible at that.  Although a hybrid solution might work well enough.  It's possible to do good quality queries with a lot of flexibility using conditional fragments.  You either include a clause or you don't.  Likewise a fragment can apply filter or not based on arguments but in all these cases you have to know in advance what you might filter on.  It's important to filter carefully where a large amount of data might be involved.  For instance the columns are going to be constrained by indices to give you your selectivity you'll want to do with conditionals so that they are either constrained or not.  But in many cases there are columns that provide very little selectivity.  On these you could do something much simpler like `WHERE (foo_required IS NULL or foo_required == T1.foo)` -- which won't use an index even if there one but is often just fine because there is no index or `foo` is not the interesting thing to index on.
+As I mentioned above, CG/SQL is about compiled stored procedures with strong types.  It isn't about dynamically assembling SQL from predicates or query fragments provided in a UI.  It's terrible at that.  Although a hybrid solution might work well enough.  
+
+Having said that, it is possible to do good quality queries with a lot of flexibility using conditional fragments.  You either include a data fragment or you don't.  Likewise, a fragment can apply filter or not based on arguments. In all these cases you have to know in advance what you might might need to fetch and what you might filter on.  
+
+Also, it's important to filter carefully where a large amount of data might be involved.  For instance when considering the columns that are going to be constrained by indices for selectivity, if some are optional, you'll want to do with conditionals so that they are either constrained or not in any given query.  But in many cases there are columns that provide very little selectivity; in case you could do something much simpler like `WHERE (foo_required IS NULL or foo_required == T1.foo)` -- which won't use an index even if there one but is often just fine because either there is no such index anyway or else `foo` is not the most selective thing anyway so its index won't be used.
 
 ## Summary
 
