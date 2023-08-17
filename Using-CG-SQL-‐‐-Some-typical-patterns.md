@@ -115,6 +115,8 @@ BEGIN
 END;
 ```
 
+Similarly a conditional fragment could be used to either do a join to get some columns or else provide default values (maybe NULL or 0) if the join is not requested.  The overall fragment always returns the same type but the SQL work to do so could be much less if optional things were not requested.  The combination of shared fragment CTEs sort of makes a pipeline for how the query will run.
+
 ## Summary
 
 * create collections if you need them
