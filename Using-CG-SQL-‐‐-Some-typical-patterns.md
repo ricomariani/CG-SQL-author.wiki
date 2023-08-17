@@ -12,6 +12,9 @@ The most flexible type in CG/SQL is the result set and each result set that is c
 There is no law that says you can't bundle a bunch of things into an array and have a procedure that inserts an array of them.  There is no standard array object mind you, but it's trivial to make one if that is what you need.  There are examples in the runtime itself such as `cql_string_list_create` and `cql_string_list_add_string` and so forth which are used internally by the runtime for an example. Such helpers can be called directly from CQL with declarations like this:
 
 ```sql
+-- you don't have to actually add this particular code it's part of the built-in declarations in cql.y
+-- but if you made cql_blob_list yourself you would do this sort of thing.  These are used by the
+-- schema upgrader system.  The code it creates has lists of strings.
 DECLARE cql_string_list TYPE OBJECT<cql_string_list>;
 DECLARE FUNCTION cql_string_list_create() CREATE cql_string_list;
 DECLARE FUNCTION cql_string_list_get_string(list cql_string_list, index_ INTEGER NOT NULL) TEXT;
