@@ -2,6 +2,18 @@ This is an archive of interesting examples that can be helpful.
 
 >CONTRIBUTORS: it's helpful to create a complete example that you could drop into the [`repl`](https://github.com/ricomariani/CG-SQL-author/tree/main/sources/repl) directory and run with `go.sh`.
 
+>ERROR TRACING: When developing samples, more error tracing might be helpful use the following at the start of your sample:
+
+```C
+@echo c, "#undef cql_error_trace\n";
+@echo c, "#define cql_error_trace() \
+   fprintf(stderr, \"SQL Failure %d %s: %s %d\\n\", \
+   _rc_, \
+   sqlite3_errmsg(_db_), \
+   __FILE__, \
+   __LINE__)\n";
+```
+
 ## The Basic Hello World Sample
 * This is the [Hello World](https://github.com/ricomariani/CG-SQL-author/blob/main/CQL_Guide/generated/guide.md#getting-started) sample in the docs
 * It goes over the bootstrap code you need as well
