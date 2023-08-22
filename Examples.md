@@ -1,5 +1,7 @@
 This is an archive of interesting examples that can be helpful.
 
+>CONTRIBUTORS: it's helpful to create a complete example that you could drop into the [`repl`](https://github.com/ricomariani/CG-SQL-author/tree/main/sources/repl) directory and run with `go.sh`.
+
 ## The Basic Hello World Sample
 * This is the [Hello World](https://github.com/ricomariani/CG-SQL-author/blob/main/CQL_Guide/generated/guide.md#getting-started) sample in the docs
 * It goes over the bootstrap code you need as well
@@ -64,5 +66,3 @@ This is an archive of interesting examples that can be helpful.
 * This rather more complicated [demo](Complex-Shared-Fragment-and-Rowsets-Example-with-Many-Options) uses a variety of techniques to build a complex result set
 * It uses conditional fragments in two different forms, normal fragments, as well as parent/child result sets
 * It tries to share some of the core helpers as a good pattern example for query assembly from fragments
-
->For contributors, it's helpful to create a complete example that you could drop into the [`repl`](https://github.com/ricomariani/CG-SQL-author/tree/main/sources/repl) directory and run with `go.sh`.
