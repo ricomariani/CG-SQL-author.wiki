@@ -208,25 +208,27 @@ proc go()
 begin
   call make_schema();
 
-  call printf("\n  normal mode\n\n");
+proc go()
+begin
+  call make_schema();
 
-  let userId_ := 1;
-  let showTags_ := true;
-  let showFriends_ := true;
-  call print_parent_child_query_version(*);
+  -- my test cases as data :D
+  declare C cursor for 
+   with args(userId_, showTags_, showFriends_, description_) as (
+    values
+    (1, true, true, "normal mode"),
+    (2, false, true, "no user tags"),
+    (1, false, false, "enemies mode")
+   )
+   select * from args;
 
-  call printf("\n  no user tags\n\n");
+  loop fetch C
+  begin
+    call printf("\n  %s\n\n", C.description_);
 
-  set userId_ := 2;
-  set showTags_ := false;
-  call print_parent_child_query_version(*);
-
-  call printf("\n  enemies mode\n\n");
-  
-  set userId_ := 1;
-  set showTags_ := false;
-  set showFriends_ := false;
-  call print_parent_child_query_version(*);
+    -- pull out the columns from the cursor that match
+    call print_parent_child_query_version(from C like UserInfo arguments);
+  end;
 end;
 ```
 
