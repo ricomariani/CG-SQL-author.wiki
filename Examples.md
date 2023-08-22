@@ -2,7 +2,7 @@ This is an archive of interesting examples that can be helpful.
 
 >CONTRIBUTORS: it's helpful to create a complete example that you could drop into the [`repl`](https://github.com/ricomariani/CG-SQL-author/tree/main/sources/repl) directory and run with `go.sh`.
 
->ERROR TRACING: When developing samples, more error tracing might be helpful use the following at the start of your sample:
+>ERROR TRACING: When developing samples, more error tracing might be helpful. Use the following at the start of your sample:
 
 ```C
 @echo c, "#undef cql_error_trace\n";
