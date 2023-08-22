@@ -60,4 +60,9 @@ This is an archive of interesting examples that can be helpful.
 * Note that it is not auto-updated so that we do not try to use a potentially broken CQL compiler to create its own tester
 * Many rowset access concepts are demonstrated by this bit of code
 
+## Complex Shared Fragment and-Rowsets with Many Options
+* This rather more complicated [demo](Complex-Shared-Fragment-and-Rowsets-Example-with-Many-Options) uses a variety of techniques to build a complex result set
+* It uses conditional fragments in two different forms, normal fragments, as well as parent/child result sets
+* It tries to share some of the core helpers as a good pattern example for query assembly from fragments
+
 >For contributors, it's helpful to create a complete example that you could drop into the [`repl`](https://github.com/ricomariani/CG-SQL-author/tree/main/sources/repl) directory and run with `go.sh`.
