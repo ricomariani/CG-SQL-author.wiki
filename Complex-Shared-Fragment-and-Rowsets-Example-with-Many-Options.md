@@ -8,9 +8,6 @@ This example is illustrating a lot of things.  It's trying to build a fairly com
  * LICENSE file in the root directory of this source tree.
  */
 
-@echo c, "#undef cql_error_trace\n";
-@echo c, "#define cql_error_trace() fprintf(stderr, \"SQL Failure %d %s: %s %d\\n\", _rc_, sqlite3_errmsg(_db_), __FILE__, __LINE__)\n";
-
 DECLARE PROC printf NO CHECK;
 
 proc make_schema()
