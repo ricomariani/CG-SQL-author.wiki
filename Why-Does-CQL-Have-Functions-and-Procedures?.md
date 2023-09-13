@@ -16,6 +16,8 @@ This will generate a suitable prototype inline in the code and uses of the funct
 
 Functions always return a value.  If you want something that doesn't return a value, see below for the procedure options.
 
+>NOTE: It's perhaps unfortunate, but totally normal, that some functions are only available in the SQL context and some only in the "native" context ("native" might mean Lua if using `--rt lua`).  This is another case where CQL shows its inherent two-faced nature.
+
 ### "Select" Functions
 
 The `select` function form is saying something quite different, consider this:
