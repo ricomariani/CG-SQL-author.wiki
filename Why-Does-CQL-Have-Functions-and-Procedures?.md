@@ -28,6 +28,8 @@ This is saying to CQL, "you should assume there is a SQLite function `is_prime` 
 
 Note that (in both cases) the declaration does nothing other than tell CQL it should assume that the declared thing will exist.  CQL creates nothing.  It's up to user code to arrange for the linkage to work or for the UDF to be registered etc.
 
+They are called "select" functions because they usually appear in a `select` statement.
+
 ## Procedures
 
 CQL is in the business of creating these, but they can be declared and created in the language. Why both?
