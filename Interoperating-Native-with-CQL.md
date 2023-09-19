@@ -32,5 +32,9 @@ typedef struct foo_row {
 
 extern void foo(foo_row *_Nonnull _result_);
 ```
-So you might be tempted to declare it and then implement it yourself in native code.  This is a bad idea because the shape of foo_row is not fixed.  The compiler is free to change the layout over time and it has.  In fact this layout is known to be suboptimal so it's *likely* to change over time. So don't do this.  Use `dynamic_cursor` instead which tells you the type and offset of each field.
+You might be tempted to declare your own `foo` and then implement it yourself in native code, letting CQL call the native code as usual.  
+
+This is a bad idea.
+
+It turns out that the shape of `foo_row` is not fixed. The compiler is free to change the layout over time and it has in the past.  In fact, the existing layout is known to be suboptimal so it's *likely* to change over time. So don't do this.  Use `dynamic_cursor` (option 4 above) instead.  This option gives you a structure that has the type and offset of each field in the cursor and is stable.
 
