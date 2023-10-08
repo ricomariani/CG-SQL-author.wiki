@@ -5,7 +5,7 @@ Welcome to the CG-SQL-author wiki!
 ### Essential Documentation
 
 - [Introduction](https://github.com/ricomariani/CG-SQL-author/blob/main/docs/introduction.md)
-- [CG/SQL Language Guide](https://ricomariani.github.io/CG-SQL-author//user_guide.html)
+- [CG/SQL Language Guide](https://ricomariani.github.io/CG-SQL-author//user_guide.html#chapter-1-introduction)
 - [CG/SQL Internals](https://ricomariani.github.io/CG-SQL-author//develper_guide.html)
 - [Getting Started with CG/SQL](https://github.com/ricomariani/CG-SQL-author/blob/main/docs/getting-started.md)
 - [Writing a Hello World Program](https://github.com/ricomariani/CG-SQL-author/blob/main/CQL_Guide/generated/guide.md#getting-started)
