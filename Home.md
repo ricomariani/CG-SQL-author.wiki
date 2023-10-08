@@ -5,17 +5,17 @@ Welcome to the CG-SQL-author wiki!
 ### Essential Documentation
 
 - [Introduction](https://github.com/ricomariani/CG-SQL-author/blob/main/docs/introduction.md)
-- [CG/SQL Language Guide](https://github.com/ricomariani/CG-SQL-author/blob/main/CQL_Guide/generated/guide.md) ([HTML Version](https://ricomariani.github.io/CG-SQL-author/CQL_Guide/generated/guide.html))
-- [CG/SQL Internals](https://github.com/ricomariani/CG-SQL-author/blob/main/CQL_Guide/generated/internal.md) ([HTML Version](https://ricomariani.github.io/CG-SQL-author/CQL_Guide/generated/internal.html))
+- [CG/SQL Language Guide](https://github.com/ricomariani/CG-SQL-author/user_guide.md) ([HTML Version](https://ricomariani.github.io/CG-SQL-author/user_guide.html))
+- [CG/SQL Internals](https://github.com/ricomariani/CG-SQL-author/developer_guide.md) ([HTML Version](https://github.com/ricomariani/CG-SQL-author/developer_guide.html))
 - [Getting Started with CG/SQL](https://github.com/ricomariani/CG-SQL-author/blob/main/docs/getting-started.md)
-- [Writing a Hello World Program](https://github.com/ricomariani/CG-SQL-author/blob/main/CQL_Guide/generated/guide.md#getting-started)
+- [Writing a Hello World Program](https://github.com/ricomariani/CG-SQL-author/user_guide.md#getting-started)
 - [Playground](https://github.com/ricomariani/CG-SQL-author/blob/main/docs/playground.md)
 - [Examples](Examples)
 
 ### Grammar Diagrams
 - [Language Railroad Diagrams](https://ricomariani.github.io/CG-SQL-author/cql_grammar.railroad.html)
-- [JSON Output Diagrams](https://ricomariani.github.io/CG-SQL-author/diagrams/json_output_railroad_diagram.html)
-- [Query Plan Output Diagram](https://ricomariani.github.io/CG-SQL-author/diagrams/query_plan_railroad_diagram.html)
+- [JSON Output Diagrams](https://ricomariani.github.io/CG-SQL-author/json_grammar.railroad.html)
+- [Query Plan Output Diagram](https://ricomariani.github.io/CG-SQL-author/query_plan_grammar.railroad.html)
 
 ### Notes and Archived Resources
 - [Latest Updates Blog](CG-SQL-Blog)
