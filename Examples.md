@@ -25,7 +25,7 @@ Information for contributors is at the end of the article.
 * Note that the record might be empty (no row is legal!)
 
 ## Example from Appendix 10 of The Guide
-* [Appendex 10](https://github.com/ricomariani/CG-SQL-author/blob/main/CQL_Guide/generated/guide.md#appendix-10-cql-working-example) contains a complete working example
+* [Appendex 10](https://ricomariani.github.io/CG-SQL-author/docs/user_guide/appendices/10_working_example/) contains a complete working example
 * This shows interop between C and CQL as well as assorted SQL operations and rowset access
 
 ## The Lua Demo and Test Suite
