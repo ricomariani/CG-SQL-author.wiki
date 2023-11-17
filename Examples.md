@@ -1,28 +1,11 @@
 This is an archive of interesting examples that can be helpful.
 
->CONTRIBUTORS: it's helpful to create a complete example that you could drop into the [`repl`](https://github.com/ricomariani/CG-SQL-author/tree/main/sources/repl) directory and run with `go.sh`.
-
->ERROR TRACING: When developing samples, more error tracing might be helpful. Use the following at the start of your sample:
-
-```C
-@echo c, "#undef cql_error_trace\n";
-@echo c, "#define cql_error_trace() \
-   fprintf(stderr, \"SQL Failure %d %s: %s %d\\n\", \
-   _rc_, \
-   sqlite3_errmsg(_db_), \
-   __FILE__, \
-   __LINE__)\n";
-```
+Information for contributors is at the end of the article.
 
 ## The Basic Hello World Sample
 * This is the [Hello World](https://github.com/ricomariani/CG-SQL-author/blob/main/CQL_Guide/generated/guide.md#getting-started) sample in the docs
 * It goes over the bootstrap code you need as well
 * You can see a similar thing in the [`sources/repl`](https://github.com/ricomariani/CG-SQL-author/tree/main/sources/repl) directory, look at `go.sql`, `go.sh`, and `go_query_plan.sh`
-
-## The Original CQL Demo
-* There is a slightly more sophisticated sample application in the [`sources/demo`](https://github.com/ricomariani/CG-SQL-author/tree/main/sources/demo) directory 
-* It comes with a simple harness to bootstrap the CQL
-* There is a `demo.sh` program to run the demo
 
 ## A Parent and Child Result Set Example
 * See [Parent Child Result Set](Parent-Child-Result-Set-Example) for the source code
@@ -78,3 +61,24 @@ This is an archive of interesting examples that can be helpful.
 * This rather more complicated [demo](Complex-Shared-Fragment-and-Rowsets-Example-with-Many-Options) uses a variety of techniques to build a complex result set
 * It uses conditional fragments in two different forms, normal fragments, as well as parent/child result sets
 * It tries to share some of the core helpers as a good pattern example for query assembly from fragments
+
+
+# Contributors
+
+It's helpful to create a complete example that you could drop into the playground [examples](https://github.com/ricomariani/CG-SQL-author/tree/playground/examples) directory and run with `play.sh`.  A command like `play.sh run c examples/your_example.sql` should
+do the trick.
+
+## Error Tracing
+
+When developing samples, more error tracing might be helpful. Use the following at the start of your sample:
+
+```C
+@echo c, "#undef cql_error_trace\n";
+@echo c, "#define cql_error_trace() \
+   fprintf(stderr, \"SQL Failure %d %s: %s %d\\n\", \
+   _rc_, \
+   sqlite3_errmsg(_db_), \
+   __FILE__, \
+   __LINE__)\n";
+```
+If you're targeting lua (`./play.sh run lua examples/your_example.sql`) then tracing is present by default.
