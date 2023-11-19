@@ -65,7 +65,7 @@ Information for contributors is at the end of the article.
 
 # Contributors
 
-It's helpful to create a complete example that you could drop into the playground [examples](https://github.com/ricomariani/CG-SQL-author/tree/playground/examples) directory and run with `play.sh`.  A command like `play.sh run c examples/your_example.sql` should
+It's helpful to create a complete example that you could drop into the playground [examples](https://github.com/ricomariani/CG-SQL-author/tree/main/playground/examples) directory and run with `play.sh`.  A command like `play.sh run c examples/your_example.sql` should
 do the trick.
 
 ## Error Tracing
