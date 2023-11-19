@@ -62,6 +62,12 @@ Information for contributors is at the end of the article.
 * It uses conditional fragments in two different forms, normal fragments, as well as parent/child result sets
 * It tries to share some of the core helpers as a good pattern example for query assembly from fragments
 
+## CQL Output Verifiers
+* These are the tool that `test.sh` uses to test the compiler, they are written in CQL!
+* [General Output Verifier](https://github.com/ricomariani/CG-SQL-author/tree/main/sources/cql-verify)
+* [Line Directive Checker](https://github.com/ricomariani/CG-SQL-author/tree/main/sources/linetester)
+* Both of these tools demonstrate some interesting database techniques as well as control flow and interfacing with new native interfaces
+
 
 # Contributors
 
