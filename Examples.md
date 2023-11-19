@@ -73,12 +73,10 @@ do the trick.
 When developing samples, more error tracing might be helpful. Use the following at the start of your sample:
 
 ```C
-@echo c, "#undef cql_error_trace\n";
-@echo c, "#define cql_error_trace() \
-   fprintf(stderr, \"SQL Failure %d %s: %s %d\\n\", \
-   _rc_, \
-   sqlite3_errmsg(_db_), \
-   __FILE__, \
-   __LINE__)\n";
+@echo c, '
+#undef cql_error_trace
+#define cql_error_trace() \
+   fprintf(stderr, "SQL Failure %d %s: %s %d\n", _rc_, sqlite3_errmsg(_db_), __FILE__, __LINE__);
+';
 ```
-If you're targeting lua (`./play.sh run lua examples/your_example.sql`) then tracing is present by default.
+If you're targeting Lua (e.g., `./play.sh run lua examples/your_example.sql`) then tracing is present by default.
