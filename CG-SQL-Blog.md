@@ -3,13 +3,14 @@
 * There is general support for pre-processing features, see [Chapter 18](https://ricomariani.github.io/CG-SQL-author/docs/user_guide/18_pre_processing/) for details
   * The main operations are `@include`, `@ifdef`, `@ifndef`, and `@macro`
   * Use of the C pre-processor has been banished from the test suite, only a few example directories still use it
-* There is general support for `quoted identifiers` in most places that a SQL name might appear, this is almost everywhere as it turns out, there are some holdouts but I will like generalize this support to "everywhere" over the next few months
+* There is general support for `quoted identifiers` in most places that a SQL name might appear, this is almost everywhere as it turns out, there are some holdouts but I will generalize this support to "everywhere" over the next few months
   * Present exceptions include procedure, function, and cursor names, basically things that never need to be a SQL name
   * This also gives you a way to use identifiers that would otherwise be tokens without introducing ambiguity into the language
   * All the various code-generators needed at least some englightenment to work with `quoted names` but that has been done
   * See https://github.com/ricomariani/CG-SQL-author/issues/52 for notes on how this happened
 * I have strengthened the pattern matching in the verification tool so that test matches can be forced to be exactly in the order specified
   * This required quite a lot of test maintenance, but the result is that the AST match is much better, and matches developer expectations
+* Some minor generalizations to support `x in ()` and the `create view x(a,b,c)` form
 * Thanks to @grifx, [Github Actions](https://github.com/ricomariani/CG-SQL-author/actions) have been added to the project including
   * Builds with different compilers
   * Builds with ASAN
