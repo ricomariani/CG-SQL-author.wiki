@@ -1,3 +1,14 @@
+## 5/12/2023 Update
+
+After many years of procrastination, I finally built a general purpose JNI adapter that lets you call most stored procedures from Java without writing any manual JNI code. The exception is generic object arguments which are not supported as they are always domain specific.
+
+The `java_demo/README.md` file has abundant details and `cqljava.py` does all the heavy lifting. It is extensively commented.
+
+The upshot is that you can make any procedures you like, create the JSON for those files using `cql -rt json_schema --in foo.sql`, and then run `cqljava.py` on those JSON files to create the `.java` and `.c` files necessary to do JNI to those procedures.  The generated code supports
+result sets with `out`, `out union` and `select` as well as `out` and `inout` arguments.  There are a variety of test cases in the demo
+
+Give it a whirl.
+
 ## 11/22/2023 Update
 
 * There is general support for pre-processing features, see [Chapter 18](https://ricomariani.github.io/CG-SQL-author/docs/user_guide/18_pre_processing/) for details
