@@ -37,9 +37,14 @@ Information for contributors is at the end of the article.
 
 ## The Java Demo and Test Suite
 * A simple demo for Java codegen and JNI bindings to result sets can be found in the [`sources/java_demo`](https://github.com/ricomariani/CG-SQL-author/tree/main/sources/java_demo) directory
-* Note that an open opportunity here is to generate the java and JNI to call the procedure to get results sets automatically; presently the java generation only creates wrappers to help you read data out of results sets, you have to do the JNI to get those result sets yourself
-* The example code shows you how to do this in one case, but it isn't generalized (it could be)
-* `demo.sh` will run it
+* The code includes patterns for invoking any procedure and reading its result sets.
+* `./make.sh` will run the demo, this process can be used for any code you might want to call from the Java world
+
+## The .NET Demo and Test Suite
+* A simple demo for .NET codegen and interop bindings to result sets can be found in the [`sources/dotnet_demo`](https://github.com/ricomariani/CG-SQL-author/tree/main/sources/dotnet_demo) directory
+* The code includes patterns for invoking any procedure and reading its result sets.
+* `./make.sh` will run the demo, this process can be used for any code you might want to call from the .NET world
+
 
 ## The CQLRT_CF (Core Foundation Runtime) Demo and Test Suite
 * A simple demo that uses `cqlrt_cf` the CoreFoundation version of the runtime is in the [`sources/cqlrt_cf`](https://github.com/ricomariani/CG-SQL-author/tree/main/sources/cqlrt_cf) directory
