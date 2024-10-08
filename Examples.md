@@ -3,7 +3,7 @@ This is an archive of interesting examples that can be helpful.
 Information for contributors is at the end of the article.
 
 ## The Basic Hello World Sample
-* This is the [Hello World](https://github.com/ricomariani/CG-SQL-author/blob/main/CQL_Guide/generated/guide.md#getting-started) sample in the docs
+* This is the [Hello World](https://ricomariani.github.io/CG-SQL-author/docs/user_guide/01_introduction/#getting-started) sample in the docs
 * It goes over the bootstrap code you need as well
 * You can see a similar thing in the [`sources/repl`](https://github.com/ricomariani/CG-SQL-author/tree/main/sources/repl) directory, look at `go.sql`, `go.sh`, and `go_query_plan.sh`
 
