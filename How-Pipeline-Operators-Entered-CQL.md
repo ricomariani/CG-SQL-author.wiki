@@ -173,9 +173,11 @@ Becomes
 
 You can override `.`, `:`, `[]`, `->`, `<<`, `>>`, and `||` like this.
 
-These have different order of operations so with no parentheses you can make an XML document out of nodes and values... There's no real cost to this -- it's just rewriting operators as functions.  It used to have a bunch of implicit rules for how to do the rewrite but I found that even I couldn't remember them so I added `@op`.
+These have different order of operations so with no parentheses you can use different builders and operators to, for instance, make an XML document out of nodes and values... There's no real cost to this -- it's just rewriting operators as functions.  CQL used to have a bunch of implicit rules for how to do the rewrite but I found that even I couldn't remember them so I added `@op`.
 
 After I did this I went back and added useful operators for various of the builtin runtime stuff like dictionaries and such.  The beauty of it is that any existing function can be used this way as long as the first argument matches.
+
+With all this in place, this kind of thing becomes very doable.  And since `@op` can be changed at any point you can use notation in various ways.
 
 ```sql
 -- this is very doable
