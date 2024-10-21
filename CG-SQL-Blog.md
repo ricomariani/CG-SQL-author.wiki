@@ -1,12 +1,14 @@
 ## 10/21/2024 Update
 
-Three significant bits have been added since the last update:
+Four significant bits have been added since the last update:
 
 * I added builtin support for all the json_* methods, the SQLite documentation on those is pretty complete so I encourage you to review that for the meaning of each one.  I had to add CQL syntax for the `->>` operator to specify the type of the thing you are extracting otherwise the type calculus in CQL becomes useless.  You write   `foo ->> ~int~ 'x'` which implies the path `'x'` will be an integer.  Note this is not a cast it's just specifying how you want the type system to proceed.  The others are more normal.  The function is are Chapter 8 of the docs.
 
 * I reworked all of the pipelined operators support so that instead of using a naming convention you specify how you want any given operator to be implemented with the `@op` statement.   This is detailed in Chapter 3 and 8 (expressions and functions).  The net of it is that the pipeline operator `:foo` can be mapped to any function like `your_foo`.  Similary the operators `.`, `[]`, `->`, `||`, `<<`, and `>>` can be remapped with `@op`.
 
 * I added general purpose methods for boxing any value into an object and then unboxing back to the value.  I added similar methods for access the fields on any cursor by index.  These go `@op` overloads to make them easier to use.
+
+* .NET support finally came to CQL and you can now automatically generate .NET wrappers just like you can for JNI.
 
 
 ## 5/12/2023 Update
